@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Universal Latent Constellation: Cross-Modal Semantic Sync for Zero-Downlink Global Awareness"
+authors:
+  - family-names: "Arbouz"
+    given-names: "Maamar"
+    email: "arbouzmaamar@gmail.com"
+    orcid: ""
+version: "0.1.0"
+date-released: "2026-03-12"
+license: Apache-2.0
+url: "https://github.com/OMUZ9924/universal-latent-constellation"
+repository-code: "https://github.com/OMUZ9924/universal-latent-constellation"
+keywords:
+  - semantic-hashing
+  - graph-neural-networks
+  - earth-observation
+  - satellite-data
+  - edge-computing
+  - constellation
+  - remote-sensing
+  - domain-adaptation

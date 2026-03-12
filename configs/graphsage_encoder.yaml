@@ -1,0 +1,25 @@
+# GraphSAGE encoder configuration
+# Usage: python -m src.train --config configs/graphsage_encoder.yaml
+
+# Data
+n_samples: 500
+patch_size: 64
+n_channels: 12
+n_classes: 4
+
+# Model
+backbone: graphsage
+hash_dim: 128
+grid_size: 8           # Superpixel grid for graph construction
+hidden_dim: 256
+num_sage_layers: 3
+
+# Training
+epochs: 80
+batch_size: 16         # Smaller batch for graph operations
+lr: 0.0005
+recon_weight: 1.0
+hash_weight: 0.2
+
+# Output
+output_dir: outputs/graphsage

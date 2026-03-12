@@ -1,0 +1,22 @@
+# Default configuration for semantic hash training
+# Usage: python -m src.train --config configs/default.yaml
+
+# Data
+n_samples: 500
+patch_size: 64
+n_channels: 12
+n_classes: 4
+
+# Model
+backbone: cnn          # "cnn" or "graphsage"
+hash_dim: 128
+
+# Training
+epochs: 50
+batch_size: 32
+lr: 0.001
+recon_weight: 1.0
+hash_weight: 0.1
+
+# Output
+output_dir: outputs

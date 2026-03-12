@@ -1,0 +1,23 @@
+# Cross-modal alignment configuration
+# Usage: python -m src.train_crossmodal --config configs/cross_modal.yaml
+
+# Data
+n_pairs: 200
+patch_size: 64
+optical_channels: 12
+sar_channels: 2
+
+# Model
+backbone: cnn
+hash_dim: 128
+
+# Domain adaptation
+lambda_adv: 1.0
+lambda_align: 0.5
+lr_encoder: 0.0001
+lr_disc: 0.0001
+epochs: 100
+batch_size: 32
+
+# Output
+output_dir: outputs/cross_modal
