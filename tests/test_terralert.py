@@ -247,14 +247,18 @@ class TestTERRALERTModel:
         from torch_geometric.data import Data
 
         x = torch.randn(n_nodes, n_features)
-        # Simple ring topology
+        edge_index = self._ring_edges(n_nodes)
+        return Data(x=x, edge_index=edge_index)
+
+    @staticmethod
+    def _ring_edges(n_nodes: int) -> torch.Tensor:
+        """Ring-topology directed edge index for n_nodes."""
         src = torch.arange(n_nodes)
         dst = (src + 1) % n_nodes
-        edge_index = torch.stack([
+        return torch.stack([
             torch.cat([src, dst]),
             torch.cat([dst, src]),
         ])
-        return Data(x=x, edge_index=edge_index)
 
     def test_predict_single_shape(self):
         from src.terralert.st_gnn import TERRALERTModel
@@ -282,12 +286,7 @@ class TestTERRALERTModel:
         n_nodes = 25
         T = 3
         x_seq = torch.randn(T, n_nodes, 5)
-        src = torch.arange(n_nodes)
-        dst = (src + 1) % n_nodes
-        edge_index = torch.stack([
-            torch.cat([src, dst]),
-            torch.cat([dst, src]),
-        ])
+        edge_index = self._ring_edges(n_nodes)
         with torch.no_grad():
             out = model(x_seq, edge_index)
         assert out.shape == (n_nodes, 1)
@@ -297,11 +296,7 @@ class TestTERRALERTModel:
 
         encoder = SpatialRFEncoder(in_channels=5, hidden_dim=64, out_dim=64, n_heads=4)
         x = torch.randn(25, 5)
-        src = torch.arange(25)
-        dst = (src + 1) % 25
-        edge_index = torch.stack([
-            torch.cat([src, dst]), torch.cat([dst, src])
-        ])
+        edge_index = self._ring_edges(25)
         with torch.no_grad():
             out = encoder(x, edge_index)
         assert out.shape == (25, 64)
@@ -311,11 +306,7 @@ class TestTERRALERTModel:
         from torch_geometric.data import Data
 
         model = TERRALERTModel(in_channels=5, hidden_dim=32, n_heads=4)
-        src = torch.arange(10)
-        dst = (src + 1) % 10
-        edge_index = torch.stack([
-            torch.cat([src, dst]), torch.cat([dst, src])
-        ])
+        edge_index = self._ring_edges(10)
         seq = [Data(x=torch.randn(10, 5), edge_index=edge_index) for _ in range(3)]
         with torch.no_grad():
             out = model.predict_sequence(seq)

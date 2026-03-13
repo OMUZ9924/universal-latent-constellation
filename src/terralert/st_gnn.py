@@ -86,7 +86,7 @@ class SpatialRFEncoder(nn.Module):
         h = self.in_proj(x)
         for gat, norm in zip(self.gat_layers, self.norms):
             h_new = gat(h, edge_index)
-            h = F.relu(norm(h + h_new), inplace=True)
+            h = F.relu(norm(h + h_new))
         return self.out_proj(h)
 
 
@@ -142,7 +142,7 @@ class TERRALERTModel(nn.Module):
         # Per-node coverage probability head
         self.coverage_head = nn.Sequential(
             nn.Linear(hidden_dim, hidden_dim // 2),
-            nn.ReLU(inplace=True),
+            nn.ReLU(),
             nn.Dropout(dropout),
             nn.Linear(hidden_dim // 2, 1),
             nn.Sigmoid(),

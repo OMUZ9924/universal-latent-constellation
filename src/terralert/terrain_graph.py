@@ -91,8 +91,9 @@ class TerrainGraphBuilder:
             cy = rng.uniform(ymin, ymax)
             height = rng.uniform(50.0, 300.0)
             sigma = rng.uniform(500.0, 2_000.0)
+            sigma_sq = sigma ** 2
             elevation += height * np.exp(
-                -((xx - cx) ** 2 + (yy - cy) ** 2) / (2.0 * sigma ** 2)
+                -((xx - cx) ** 2 + (yy - cy) ** 2) / (2.0 * sigma_sq)
             ).astype(np.float32)
 
         # ── Building density: Gaussian-smoothed random field ────────────
@@ -247,7 +248,7 @@ class TerrainGraphBuilder:
         ny = max(1, int((ymax - ymin) / resolution_m))
         density = np.zeros((ny, nx), dtype=np.float32)
 
-        cell_area = resolution_m ** 2
+        cell_area_m2 = resolution_m ** 2
         # Iterate over buildings once (O(B) outer, O(1) per building)
         for geom in gdf.geometry:
             if geom is None or geom.is_empty:
@@ -261,7 +262,7 @@ class TerrainGraphBuilder:
                 continue
             # Distribute footprint area across covered cells
             covered_cells = (c1 - c0) * (r1 - r0)
-            contribution = min(geom.area / max(covered_cells * cell_area, 1e-9), 1.0)
+            contribution = min(geom.area / max(covered_cells * cell_area_m2, 1e-9), 1.0)
             density[r0:r1, c0:c1] = np.minimum(
                 density[r0:r1, c0:c1] + contribution, 1.0
             )

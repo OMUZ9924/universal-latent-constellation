@@ -230,9 +230,10 @@ class FRAlertSimulator:
         ph = physics_result
         gn = gnn_result
 
-        # Truncate method names to fit columns
-        ph_name = ph.method[:20]
-        gn_name = gn.method[:18]
+        # Truncate method names to fit table columns (consistent length)
+        col_w = 20
+        ph_name = ph.method[:col_w]
+        gn_name = gn.method[:col_w]
 
         sep = "├" + "─" * 30 + "┼" + "─" * 22 + "┼" + "─" * 20 + "┤"
         table = "\n".join([
@@ -240,7 +241,7 @@ class FRAlertSimulator:
             f"│{'  TERRALERT — FR-ALERT COVERAGE METRICS':^72}│",
             f"│{'  Spillover (Effets de bord) & Masking (Trous dans la raquette)':^72}│",
             "├" + "─" * 30 + "┬" + "─" * 22 + "┬" + "─" * 20 + "┤",
-            f"│ {'Metric':<28} │ {ph_name:<20} │ {gn_name:<18} │",
+            f"│ {'Metric':<28} │ {ph_name:<20} │ {gn_name:<20} │",
             sep,
             f"│ {'Coverage Rate (in-zone)':<28} │ {ph.coverage_rate * 100:>18.1f}% │ {gn.coverage_rate * 100:>16.1f}% │",
             f"│ {'Spillover Rate (out-of-zone)':<28} │ {ph.spillover_rate * 100:>18.1f}% │ {gn.spillover_rate * 100:>16.1f}% │",
